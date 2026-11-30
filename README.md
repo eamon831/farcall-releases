@@ -131,7 +131,7 @@ You can read each script before running it: [install.sh](https://github.com/eamo
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/shot-desktop-setup-dark.png"><img src="images/shot-desktop-setup-light.png" alt="The setup window: Pick your AI, with Claude signed in and a GLM key stored" width="640"></picture></p>
 
-**3. Install the phone app.** The setup's phone step shows a QR code; scan it with the phone's camera, or download `farcall.apk` from the release. Allow installing from your browser when Android asks.
+**3. Install the phone app** from [Google Play](https://play.google.com/store/apps/details?id=com.farcall.app). Or, without Play: the setup's phone step shows a QR code; scan it with the phone's camera, or download `farcall.apk` from the release, and allow installing from your browser when Android asks.
 
 **4. Sign in on the phone.** Open Farcall on the phone and tap **Sign in with Google**, with the same account as the computer. The computer shows up by itself; there is no code to type.
 
