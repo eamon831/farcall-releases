@@ -119,7 +119,7 @@ Windows may show "Windows protected your PC" (either way of installing): click *
 In a terminal (no sudo):
 
 ```sh
-curl -fsSL https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh | bash
+wget -qO- https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh | bash
 ```
 
 Installs into `~/.local/opt/farcall` and adds a menu entry.
