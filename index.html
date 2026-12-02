@@ -61,7 +61,7 @@
     <p class="lead">Your AI agents run on your computer: Claude Code, Codex, GLM, Kimi, whichever you use. You direct them from anywhere: say what you want, send a screenshot, check the result, ship it. Your code never passes through Farcall&rsquo;s server, and your phone tells you when the agent finishes or needs you.</p>
 
     <div class="buttons">
-      <a class="btn primary" href="https://github.com/eamon831/farcall-releases/releases/latest">
+      <a class="btn primary" href="#setup">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Download
       </a>
@@ -242,6 +242,7 @@
             <div class="cmd-content">
               <span class="os-label">Mac (Terminal):</span>
               <code>curl -fsSL https://github.com/eamon831/farcall-releases/releases/latest/download/install.sh | bash</code>
+              <span class="cmd-note">Installs Farcall in Applications and checks the download's SHA-256. <a href="https://github.com/eamon831/farcall-releases/releases/latest/download/install.sh">Read the script</a></span>
             </div>
             <button type="button" class="copy-btn" aria-label="Copy Mac command">Copy</button>
           </div>
@@ -249,6 +250,7 @@
             <div class="cmd-content">
               <span class="os-label">Windows (PowerShell):</span>
               <code>irm https://github.com/eamon831/farcall-releases/releases/latest/download/install.ps1 | iex</code>
+              <span class="cmd-note">Installs for your account only, no admin needed, and checks the download's SHA-256. <a href="https://github.com/eamon831/farcall-releases/releases/latest/download/install.ps1">Read the script</a></span>
             </div>
             <button type="button" class="copy-btn" aria-label="Copy Windows command">Copy</button>
           </div>
@@ -256,6 +258,7 @@
             <div class="cmd-content">
               <span class="os-label">Linux (x64):</span>
               <code>wget -qO- https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh | bash</code>
+              <span class="cmd-note">Installs in ~/.local for your account only, no sudo, and checks the download's SHA-256. <a href="https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh">Read the script</a></span>
             </div>
             <button type="button" class="copy-btn" aria-label="Copy Linux command">Copy</button>
           </div>
