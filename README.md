@@ -93,7 +93,7 @@ Remote apps for coding agents usually tie you to one agent, one account, or a co
 In Terminal:
 
 ```sh
-curl -fsSL https://github.com/eamon831/farcall-releases/releases/latest/download/install.sh | bash
+curl -fsSL https://farcall.app/install.sh | bash
 ```
 
 Prefer a disk image? Download `Farcall.dmg` from the release, drag Farcall to Applications and open it. The first time, macOS says it can't verify the app (Farcall isn't signed with an Apple Developer ID yet): click Done (or Cancel on older macOS), then System Settings › Privacy & Security › **Open Anyway**. The Terminal way skips this.
@@ -105,7 +105,7 @@ Prefer a disk image? Download `Farcall.dmg` from the release, drag Farcall to Ap
 In PowerShell (no administrator needed):
 
 ```powershell
-irm https://github.com/eamon831/farcall-releases/releases/latest/download/install.ps1 | iex
+irm https://farcall.app/install.ps1 | iex
 ```
 
 Installs into `%LOCALAPPDATA%\Programs\Farcall` and adds Farcall to the Start menu.
@@ -119,13 +119,13 @@ Windows may show "Windows protected your PC" (either way of installing): click *
 In a terminal (no sudo):
 
 ```sh
-wget -qO- https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh | bash
+wget -qO- https://farcall.app/install-linux.sh | bash
 ```
 
 Installs into `~/.local/opt/farcall` and adds a menu entry.
 </details>
 
-You can read each script before running it: [install.sh](https://github.com/eamon831/farcall-releases/releases/latest/download/install.sh), [install.ps1](https://github.com/eamon831/farcall-releases/releases/latest/download/install.ps1), [install-linux.sh](https://github.com/eamon831/farcall-releases/releases/latest/download/install-linux.sh).
+You can read each script before running it: [install.sh](https://farcall.app/install.sh), [install.ps1](https://farcall.app/install.ps1), [install-linux.sh](https://farcall.app/install-linux.sh).
 
 **2. Follow the setup in the Farcall window.** Each step is checked for you: **Connect** (sign in with Google), **Pick your AI** (sign in, or paste a key), **Projects folder**, **Connect your phone**. Farcall installs Claude Code and checks that approvals reach your phone by itself.
 
