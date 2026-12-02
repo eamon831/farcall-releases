@@ -126,6 +126,7 @@ say "downloading Farcall $version ($build)"
 fetch_big "$url" "$tmp/farcall-linux.tar.gz" || fail "download failed"
 got=$(sha256sum "$tmp/farcall-linux.tar.gz" | cut -d' ' -f1)
 [ "$got" = "$sha" ] || fail "the download does not match its checksum (got $got)"
+say "checksum ok (SHA-256 ${sha:0:12}…)"
 mkdir "$tmp/x" && tar -xzf "$tmp/farcall-linux.tar.gz" -C "$tmp/x" || fail "could not unpack"
 [ -x "$tmp/x/Farcall/Farcall" ] || fail "no Farcall/Farcall in the download"
 

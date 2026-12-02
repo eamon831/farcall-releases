@@ -40,6 +40,7 @@ say "downloading Farcall $version ($build)"
 curl -fL --progress-bar "$url" -o "$tmp/farcall-mac.zip" || fail "download failed"
 got=$(shasum -a 256 "$tmp/farcall-mac.zip" | cut -d' ' -f1)
 [ "$got" = "$sha" ] || fail "the download does not match its checksum (got $got)"
+say "checksum ok (SHA-256 ${sha:0:12}…)"
 ditto -x -k "$tmp/farcall-mac.zip" "$tmp/x" || fail "could not unpack"
 [ -d "$tmp/x/Farcall.app" ] || fail "no Farcall.app in the download"
 

@@ -74,6 +74,7 @@
     Invoke-WebRequest $feed.url -OutFile $zip -UseBasicParsing
     $got = (Get-FileHash -Algorithm SHA256 $zip).Hash.ToLower()
     if ($got -ne $feed.sha256) { return Fail "the download does not match its checksum (got $got)" }
+    Say "checksum ok (SHA-256 $($got.Substring(0, 12))...)"
     Expand-Archive $zip (Join-Path $tmp 'x')
     $new = Join-Path $tmp 'x\Farcall'
     if (-not (Test-Path (Join-Path $new 'Farcall.exe'))) { return Fail 'no Farcall\Farcall.exe in the download' }
