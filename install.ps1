@@ -20,6 +20,12 @@
 # console, where nothing printed was ever seen (Update "showed nothing" on a
 # colleague's PC, 2026-10-13). With no console Write-Host may throw, so a
 # failed print is ignored: the log line is already written.
+# FARCALL_ZIP_URL, FARCALL_ZIP_SHA256 (and FARCALL_VERSION, FARCALL_BUILD for
+# the messages): the app's Update passes the zip's address and checksum from
+# the feed it has VERIFIED (signed with the owner's key), after checking this
+# script's own hash against that feed. Set, they are used and windows.json is
+# not read again, so a feed swapped in between changes nothing. Unset (the
+# README's `irm | iex`, a first install) the feed is read as before.
 # Tests only: FARCALL_BASE (a URL), FARCALL_NO_OPEN=1.
 
 & {
@@ -66,8 +72,14 @@
   $tmp = Join-Path ([IO.Path]::GetTempPath()) ('farcall-' + [guid]::NewGuid())
   New-Item -ItemType Directory $tmp | Out-Null
   try {
-    Say 'checking the newest release'
-    $feed = Invoke-RestMethod "$base/windows.json"
+    if ($env:FARCALL_ZIP_URL -and $env:FARCALL_ZIP_SHA256) {
+      Say 'using the release the app has verified'
+      $feed = [pscustomobject]@{ url = $env:FARCALL_ZIP_URL; sha256 = $env:FARCALL_ZIP_SHA256
+        version = $env:FARCALL_VERSION; build = $env:FARCALL_BUILD }
+    } else {
+      Say 'checking the newest release'
+      $feed = Invoke-RestMethod "$base/windows.json"
+    }
     if (-not $feed.url -or "$($feed.sha256)".Length -ne 64) { return Fail 'windows.json is not what was expected' }
     Say "downloading Farcall $($feed.version) ($($feed.build))"
     $zip = Join-Path $tmp 'farcall-windows.zip'

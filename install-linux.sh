@@ -12,6 +12,12 @@
 # (app/lib/presentation/features/desktop/pages/desktop_update.dart). A bridge this copy runs under systemd --user
 # (app/lib/data/sources/platform/linux_service.dart) is stopped for the copy and started again.
 # FARCALL_DEST (a folder): the app's Update passes its own; tests too.
+# FARCALL_ZIP_URL, FARCALL_ZIP_SHA256 (and FARCALL_VERSION, FARCALL_BUILD for
+# the messages): the app's Update passes the tarball's address and checksum
+# from the feed it has VERIFIED (signed with the owner's key), after checking
+# this script's own hash against that feed. Set, they are used and linux.json
+# is not read again, so a feed swapped in between changes nothing. Unset (the
+# README's curl one-liner, a first install) the feed is read as before.
 # Tests only: FARCALL_BASE (a URL), FARCALL_NO_OPEN=1, FARCALL_NO_LOGIN=1.
 #
 # Server or desktop (plans/server-mode-assessment.md, 2026-11-29): decided
@@ -113,13 +119,18 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-say "checking the newest release"
-fetch "$BASE/linux.json" "$tmp/linux.json" || fail "could not read $BASE/linux.json"
-json=$(tr -d '\n' < "$tmp/linux.json")
-version=$(printf '%s' "$json" | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p')
-build=$(printf '%s' "$json" | sed -n 's/.*"build": *\([0-9]*\).*/\1/p')
-url=$(printf '%s' "$json" | sed -n 's/.*"url": *"\([^"]*\)".*/\1/p')
-sha=$(printf '%s' "$json" | sed -n 's/.*"sha256": *"\([0-9a-f]*\)".*/\1/p')
+if [ -n "${FARCALL_ZIP_URL:-}" ] && [ -n "${FARCALL_ZIP_SHA256:-}" ]; then
+  say "using the release the app has verified"
+  version=${FARCALL_VERSION:-}; build=${FARCALL_BUILD:-}; url=$FARCALL_ZIP_URL; sha=$FARCALL_ZIP_SHA256
+else
+  say "checking the newest release"
+  fetch "$BASE/linux.json" "$tmp/linux.json" || fail "could not read $BASE/linux.json"
+  json=$(tr -d '\n' < "$tmp/linux.json")
+  version=$(printf '%s' "$json" | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p')
+  build=$(printf '%s' "$json" | sed -n 's/.*"build": *\([0-9]*\).*/\1/p')
+  url=$(printf '%s' "$json" | sed -n 's/.*"url": *"\([^"]*\)".*/\1/p')
+  sha=$(printf '%s' "$json" | sed -n 's/.*"sha256": *"\([0-9a-f]*\)".*/\1/p')
+fi
 [ -n "$url" ] && [ ${#sha} -eq 64 ] || fail "linux.json is not what was expected"
 
 say "downloading Farcall $version ($build)"
