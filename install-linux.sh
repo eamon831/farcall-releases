@@ -27,9 +27,19 @@
 # shell (an SSH login into a desktop PC has no DISPLAY): a desktop if it has
 # a graphical session, a display manager or desktop session files; else a
 # server. A server gets a systemd user service with `--server`, lingering
-# after logout, then `farcall login` prints the code to type on the phone.
+# after logout, then `farcall login` prints the code to type on the phone and
+# `farcall pair` the code the phone scans (device pairing: signed in is not
+# enough, a phone must pair with this computer before it can use it).
 # As root it makes a `farcall` user and installs as that user (Claude Code
-# refuses Farcall's Skip as root).
+# refuses Farcall's Skip as root); the commands it then names are run as that
+# user: root running the program itself finds no token.
+#
+# `farcall` as a command (2026-12-04): as root, /usr/local/bin/farcall, a
+# small wrapper that runs the farcall user's program (root and sudo through
+# runuser; anyone else is told to use sudo); as a user, ~/.local/bin/farcall,
+# a link to this copy's bridge/bin/farcall. Neither replaces a file that is
+# not Farcall's own. The next steps are then named as `farcall login` and
+# `farcall pair`; the long path only where the command could not be set up.
 
 set -euo pipefail
 BASE=${FARCALL_BASE:-https://github.com/eamon831/farcall-releases/releases/latest/download}
@@ -106,8 +116,49 @@ if [ "$(id -u)" = 0 ]; then
   uid=$(id -u farcall)
   for _ in $(seq 1 20); do [ -d "/run/user/$uid" ] && break; sleep 0.5; done
   say "installing as the user farcall"
-  exec runuser -u farcall -- env HOME="$(getent passwd farcall | cut -d: -f6)" XDG_RUNTIME_DIR="/run/user/$uid" \
-    FARCALL_BASE="$BASE" FARCALL_NO_LOGIN="${FARCALL_NO_LOGIN:-}" \
+  home=$(getent passwd farcall | cut -d: -f6)
+  # How root runs Farcall's commands (login, pair) afterwards: as the farcall
+  # user, whose token and local key the bridge checks. Run as root itself they
+  # stop at "no farcall-token in the keychain" (tool/server_test, 2026-12-03).
+  # So `farcall` on root's PATH is a wrapper that goes through runuser; it is
+  # written before the install below (which never returns here) and names a
+  # program that install puts in place. Ours carries the marker line; a file
+  # without it is someone else's and stays, and the long form is named instead.
+  bin=$home/.local/opt/farcall/bridge/bin/farcall
+  wrapper=/usr/local/bin/farcall
+  mark='# farcall-cli-wrapper'
+  cli="runuser -u farcall -- $bin"
+  if { [ -e "$wrapper" ] || [ -L "$wrapper" ]; } && { [ -L "$wrapper" ] || [ ! -f "$wrapper" ] || ! grep -qxF "$mark" "$wrapper"; }; then
+    say "left $wrapper alone (it is not Farcall's): the commands below use the long form"
+  else
+    mkdir -p /usr/local/bin && cat > "$wrapper.new" <<EOF || fail "could not write $wrapper"
+#!/bin/sh
+$mark
+# Written by Farcall's installer (install-linux.sh), which replaces only a
+# file with the line above. Farcall on this computer runs as the user farcall
+# (its token and local key are that user's): root and sudo reach it through
+# runuser.
+bin='$bin'
+me=farcall
+[ "\$(command -v farcall 2>/dev/null)" = $wrapper ] || me=$wrapper
+if [ "\$(id -u)" = 0 ]; then
+  [ -z "\${SUDO_USER:-}" ] || me="sudo \$me"
+  FARCALL_CLI=\$me; export FARCALL_CLI
+  exec runuser -u farcall -- "\$bin" "\$@"
+elif [ "\$(id -un)" = farcall ]; then
+  FARCALL_CLI=\$me; export FARCALL_CLI
+  exec "\$bin" "\$@"
+fi
+echo "farcall: Farcall on this computer runs as the user farcall; use sudo: sudo \$me \$*" >&2
+exit 1
+EOF
+    chown root:root "$wrapper.new" && chmod 755 "$wrapper.new" && mv -f "$wrapper.new" "$wrapper" || fail "could not write $wrapper"
+    cli=$wrapper
+    [ "$(command -v farcall 2>/dev/null)" != "$wrapper" ] || cli=farcall
+  fi
+  [ -z "${SUDO_USER:-}" ] || cli="sudo $cli"
+  exec runuser -u farcall -- env HOME="$home" XDG_RUNTIME_DIR="/run/user/$uid" \
+    FARCALL_BASE="$BASE" FARCALL_NO_LOGIN="${FARCALL_NO_LOGIN:-}" FARCALL_CLI="$cli" \
     bash -c '{ curl -fsSL "$FARCALL_BASE/install-linux.sh" 2>/dev/null || wget -qO- "$FARCALL_BASE/install-linux.sh"; } | bash -s -- --server'
 fi
 if [ "$mode" = server ]; then
@@ -175,6 +226,33 @@ for name in ${running[@]+"${running[@]}"}; do # empty-safe under set -u (bash < 
   systemctl --user start "$name" && say "started $name again"
 done
 
+# `farcall` as a command for this account: ~/.local/bin/farcall, a link to
+# this copy's program. Root's install made /usr/local/bin/farcall instead and
+# says how to call it (FARCALL_CLI). A file there that is not this link is
+# someone else's: it stays, and the long path is named.
+cli=$dest/bridge/bin/farcall
+if [ -n "${FARCALL_CLI:-}" ]; then
+  cli=$FARCALL_CLI
+else
+  link=$HOME/.local/bin/farcall
+  if [ -L "$link" ] && [ "$(readlink "$link")" = "$dest/bridge/bin/farcall" ]; then
+    :
+  elif [ -e "$link" ] || [ -L "$link" ]; then
+    say "left $link alone (it is not this Farcall's): the command is $cli"
+    link=""
+  else
+    mkdir -p "$HOME/.local/bin" && ln -s "$dest/bridge/bin/farcall" "$link" || link=""
+  fi
+  if [ -n "$link" ]; then
+    if [ "$(command -v farcall 2>/dev/null)" = "$link" ]; then
+      cli=farcall
+    else
+      cli=$link
+      say "the farcall command is $link; to type just farcall, add this line to ~/.profile and log in again: export PATH=\"\$HOME/.local/bin:\$PATH\""
+    fi
+  fi
+fi
+
 mkdir -p "$state" && printf '%s\n' "$mode" > "$state/mode"
 channel=prod
 unit=$units/farcall-bridge.service
@@ -210,10 +288,21 @@ if [ "$mode" = server ]; then
   say "installed $dest as a service (farcall-bridge.service)"
   for _ in $(seq 1 60); do [ -f "$state/local-key" ] && [ -f "$state/port" ] && break; sleep 0.5; done
   [ -f "$state/local-key" ] || fail "the bridge did not start: journalctl --user -u farcall-bridge.service"
+  # Installed again, both files are there from before: wait until this start
+  # listens, or the command run next meets "bridge not reachable" (a pair
+  # right after a second install, tool/server_test 2026-12-04).
+  port=$(cat "$state/port" 2>/dev/null || true)
+  if [ -n "$port" ]; then
+    for _ in $(seq 1 60); do (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null && break; sleep 0.5; done
+  fi
+  # $cli: the command as the person at this terminal runs it (set above);
+  # `farcall login` names the pairing step with it once signed in.
   if [ -t 1 ] && [ "${FARCALL_NO_LOGIN:-}" != 1 ]; then
-    "$dest/bridge/bin/farcall" login || say "not signed in yet: run $dest/bridge/bin/farcall login"
+    FARCALL_CLI="$cli" "$dest/bridge/bin/farcall" login ||
+      say "not signed in yet: run $cli login, and after it $cli pair (the phone scans its code)"
   else
-    say "next: $dest/bridge/bin/farcall login, then type its code on your phone"
+    say "next: $cli login, then type its code on your phone"
+    say "then: $cli pair, then scan its code with your phone (a phone must pair with this computer before it can use it)"
   fi
   exit 0
 fi
