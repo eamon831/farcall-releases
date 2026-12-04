@@ -14,7 +14,7 @@ Your code stays on your computer and never passes through Farcall's server. When
 
 - **Your agent, your model.** Claude Code on your Claude login, or on Z.ai's GLM or Moonshot's Kimi; Gemini through OpenRouter (preview). Codex on your OpenAI login. Pick per session.
 - **It tells you when it needs you.** A notification when the agent finishes, with the end of its reply, or when it has a question you can answer with a tap. Want it to ask before commands and edits? It does by default: Allow or Deny, from anywhere.
-- **Your code stays on your machines.** Sign in with Google on both, and your phone reaches your computer over a private, encrypted network built into Farcall (it runs on [Tailscale](https://tailscale.com)'s open-source client): no Tailscale app, no QR code to scan. Farcall's server only signs your devices in.
+- **Your code stays on your machines.** Sign in with Google on both, then pair your phone once by scanning a code your computer shows. Your phone reaches your computer over a private, encrypted network built into Farcall (it runs on [Tailscale](https://tailscale.com)'s open-source client), with no Tailscale app. Farcall's server only signs your devices in.
 - **Mac, Windows and Linux** on the computer, **Android** on the phone. iPhone: not yet.
 
 ## When you'd reach for it
@@ -133,7 +133,7 @@ You can read each script before running it: [install.sh](https://farcall.app/ins
 
 **3. Install the phone app** from [Google Play](https://play.google.com/store/apps/details?id=com.farcall.app). Or, without Play: the setup's phone step shows a QR code; scan it with the phone's camera, or download `farcall.apk` from the release, and allow installing from your browser when Android asks.
 
-**4. Sign in on the phone.** Open Farcall on the phone and tap **Sign in with Google**, with the same account as the computer. The computer shows up by itself; there is no code to type.
+**4. Sign in on the phone.** Open Farcall on the phone and tap **Sign in with Google**, with the same account as the computer. The computer shows up by itself. Tap **Scan code** and point the phone at the code the computer shows: you pair each phone once, and only paired phones can reach the computer.
 
 To get a friend started, **Settings › Share app** on your phone sends them the app over WhatsApp, Bluetooth or anything else the share sheet offers. Farcall speaks English and Bengali: on the phone, **Settings › Language**; the computer's window follows your system language.
 
@@ -159,7 +159,7 @@ So that approvals and replies reach you while Farcall is closed, the phone keeps
 ## Privacy and security
 
 - **Your work stays on your devices.** The phone reaches the computer over a private network, encrypted end to end by WireGuard (Tailscale's, built into Farcall). Farcall's sign-in server keeps your Google email and your devices' names, and never sees your chats, code or files. Details on the [privacy page](https://farcall.app/privacy/); sign out or delete your account from the phone's Settings.
-- **Your devices only.** The computer is reachable only through its private network and accepts only phones signed in to the same Google account. A phone you remove under **Settings › Devices on your Google account** is cut off within a minute.
+- **Your devices only.** The computer is reachable only through its private network, and only from phones you paired with it by scanning its one-time code: it accepts only those phones' pinned certificates, so a token alone (even one forged by a compromised sign-in server) gets nothing. Remove a phone under **Settings › Paired phones** on the computer.
 - **You approve each command.** By default the agent asks before it runs a command or edits a file, and the request comes to your phone. You can choose looser modes per session.
 - **Who makes it.** Made by MD Saiful Hossain ([@eamon831](https://github.com/eamon831)), who built Farcall to run his own Claude Code sessions from his phone. The source isn't public yet. Every build here is published with its SHA-256, and each installer checks it before installing, for your account only.
 - **Crash reports** are on by default and can be turned off any time (phone: Settings › Privacy; computer: **Settings › Check setup** in the Farcall window). They contain only the error and where in Farcall it happened, with folder names, network addresses and keys removed: never your chats or files. They go to [Sentry](https://sentry.io).
