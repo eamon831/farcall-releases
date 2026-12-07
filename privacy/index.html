@@ -42,7 +42,7 @@
 
 <main>
   <section class="hero">
-    <div class="eyebrow">Privacy · updated 2 November 2026</div>
+    <div class="eyebrow">Privacy · updated 7 December 2026</div>
     <h1>Your work stays on your own devices. Our server only knows who signed in.</h1>
     <p class="lead">Farcall is a phone app and a program on your own computer. You sign in with Google on both, and they connect over a private, encrypted network. Chats, approvals, files and video go straight between your devices, and nobody at Farcall can read them.</p>
   </section>
@@ -53,6 +53,7 @@
     <ul>
       <li><strong>You:</strong> your Google email and an account id.</li>
       <li><strong>Your devices:</strong> for each phone and computer you signed in, its name, whether it is a phone or a computer, its operating system, its address on your private network and when it was last seen.</li>
+      <li><strong>Usage totals:</strong> how many times a day a session was moved to a phone, or a phone paired, from the VS Code extension. Only the day's totals: they don't say which account or device.</li>
     </ul>
     <p>Google runs the sign-in itself, through Firebase Authentication, which keeps a record of it (your email, an account id, sign-in dates) in Farcall's Firebase project. Farcall never sees your Google password.</p>
     <p>The same server sets up your private network with Headscale, an open-source Tailscale coordination server. To connect your devices it holds each one's public network keys, its name, operating system and Tailscale version, and the public IP addresses it can be reached at. Every account gets a network of its own; another account's devices can't reach yours.</p>
