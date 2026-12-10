@@ -67,7 +67,7 @@ Remote apps for coding agents usually tie you to one agent, one account, or a co
 
 - **Works with any of your providers**, not one account: Claude, GLM, Kimi, Gemini (OpenRouter) and Codex, side by side. Anthropic's Remote Control accepts only Anthropic's own API, so Claude Code on GLM, Kimi or OpenRouter works here and not there.
 - **Nothing to keep open on your computer.** Farcall runs as a background service, so sessions keep going when the phone disconnects or the computer restarts.
-- **Keeps your work off its server.** Farcall's server only signs your devices in. Phone and computer connect over a private network, encrypted end to end by WireGuard (Tailscale's network, built into Farcall). When they can't reach each other directly, Tailscale's relays pass the encrypted traffic on without being able to read it.
+- **Keeps your work off its server.** Farcall's server only signs your devices in. Phone and computer connect over a private network, encrypted end to end by WireGuard (Tailscale's network, built into Farcall) and again by a TLS link pinned to both devices when you pair them. When they can't reach each other directly, Tailscale's relays pass the encrypted traffic on without being able to read it.
 - **Asks before commands if you want it to**, with the request on your phone, not just a notification after the fact. It's the default; switch a session to Skip all when you don't.
 - **Can put two or three agents in one chat** (a panel): they answer side by side and can discuss each other's answers.
 - **Updates your computer from your phone:** Settings › Update Farcall on that computer.
@@ -158,7 +158,7 @@ So that approvals and replies reach you while Farcall is closed, the phone keeps
 
 ## Privacy and security
 
-- **Your work stays on your devices.** The phone reaches the computer over a private network, encrypted end to end by WireGuard (Tailscale's, built into Farcall). Farcall's sign-in server keeps your Google email and your devices' names, and never sees your chats, code or files. Details on the [privacy page](https://farcall.app/privacy/); sign out or delete your account from the phone's Settings.
+- **Your work stays on your devices.** The phone reaches the computer over a private network, encrypted end to end by WireGuard (Tailscale's, built into Farcall) and again by a TLS link pinned to both devices when you pair them, so only your paired phone gets in. Farcall's sign-in server keeps your Google email and your devices' names, and never sees your chats, code or files. Details on the [privacy page](https://farcall.app/privacy/); sign out or delete your account from the phone's Settings.
 - **Your devices only.** The computer is reachable only through its private network, and only from phones you paired with it by scanning its one-time code: it accepts only those phones' pinned certificates, so a token alone (even one forged by a compromised sign-in server) gets nothing. Remove a phone under **Settings › Paired phones** on the computer.
 - **You approve each command.** By default the agent asks before it runs a command or edits a file, and the request comes to your phone. You can choose looser modes per session.
 - **Who makes it.** Made by MD Saiful Hossain ([@eamon831](https://github.com/eamon831)), who built Farcall to run his own Claude Code sessions from his phone. The source isn't public yet. Every build here is published with its SHA-256, and each installer checks it before installing, for your account only.
