@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code Remote Control alternatives, compared (2026) · Farcall</title>
+<meta name="description" content="Anthropic Remote Control, Codex remote, Happy, Paseo, AgentsRoom, SSH and Farcall compared: phones, agents, GLM/Kimi support, IDE handoff, open source and price. With when to pick which.">
+<link rel="canonical" href="https://farcall.app/remote-control-alternatives/">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#1C1917">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Farcall">
+<meta property="og:title" content="Claude Code Remote Control alternatives, compared">
+<meta property="og:description" content="Phones, agents, other models, IDE handoff, open source and price, side by side, with when to pick which.">
+<meta property="og:url" content="https://farcall.app/remote-control-alternatives/">
+<meta property="og:image" content="https://farcall.app/images/social-card.png?v=2026-10-30b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Remote Control alternatives, compared">
+<meta name="twitter:description" content="Phones, agents, other models, IDE handoff, open source and price, side by side, with when to pick which.">
+<meta name="twitter:image" content="https://farcall.app/images/social-card.png?v=2026-10-30b">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Anthropic's Remote Control?", "acceptedAnswer": {"@type": "Answer", "text": "A Claude Code feature (claude remote-control, or /rc) that lets you continue a Claude Code session from the Claude app on iPhone, Android or the web. It comes with Claude's Pro, Max, Team and Enterprise plans and works only with Anthropic's own API."}}, {"@type": "Question", "name": "Can I use Remote Control with GLM, Kimi or OpenRouter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Anthropic's docs say Remote Control is not available when ANTHROPIC_BASE_URL points at a host other than api.anthropic.com, or with API keys. Farcall supports those providers."}}, {"@type": "Question", "name": "Which alternatives work on an iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "From the table: Anthropic Remote Control, Codex remote connections (in the ChatGPT app), Happy, Paseo and AgentsRoom. Farcall's phone app is Android only for now."}}, {"@type": "Question", "name": "Which ones are open source?", "acceptedAnswer": {"@type": "Answer", "text": "Happy (MIT) and Paseo (Apache-2.0). SSH with tmux is built from open-source tools. Farcall is not open source."}}, {"@type": "Question", "name": "Is Farcall free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, during early access. You pay your own AI provider."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" style="text-decoration:none">Far<span>call</span></a>
+      <span class="status-pill">Your code stays on your machines · Encrypted end to end</span>
+    </div>
+    <nav class="header-nav" aria-label="Page sections">
+      <a href="#compare">Table</a>
+      <a href="#pick">Which one</a>
+      <a href="#questions">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">Claude Code · Codex · comparison</div>
+    <h1>Claude Code Remote Control alternatives, compared honestly.</h1>
+    <p class="lead">Several apps let you drive an AI coding agent from your phone. They differ on which phones, which agents and models, whether something must stay open on the computer, and whether you can pick up a chat from your IDE. Farcall is one of them; this page says when another one fits you better.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#compare">See the table</a>
+      <a class="btn" href="/">What Farcall is</a>
+    </div>
+  </section>
+
+  <section class="features-section" id="compare">
+    <div class="section-head">
+      <span class="section-kicker">Side by side</span>
+      <h2 class="section-title">The table</h2>
+    </div>
+    <div style="overflow-x:auto;max-width:1100px;margin:0 auto">
+    <table style="width:100%;border-collapse:collapse;font-size:0.92em">
+      <thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)"></th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Phone</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Agents</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Claude Code on other models</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Keeps running without a window</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Move an IDE chat</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Open source</th><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line-strong)">Price</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>Farcall</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Android</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Claude Code, Codex, OpenCode</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes (GLM, Kimi, OpenRouter)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes: a background service</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes: VS Code, JetBrains</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No (binaries with SHA-256)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Free in early access</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>Anthropic Remote Control</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">iPhone, Android, web</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Claude Code</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No: Anthropic's API only</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Its process must run (claude remote-control)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">In Pro, Max, Team, Enterprise</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>Codex remote connections</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">iPhone (ChatGPT app)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Codex</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No: stops when the ChatGPT app closes</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">With ChatGPT</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>Happy</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">iPhone, Android, web</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Claude Code, Codex</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes (MIT)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Free</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>Paseo</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">iPhone, Android, web, macOS</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">40+ agents</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes: a headless daemon</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes (Apache-2.0)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Free</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>AgentsRoom</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">iPhone, Android</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">26 agent CLIs</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No: the desktop app must run</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Not stated</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Free and paid plans</td></tr>
+        <tr><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top"><b>SSH + tmux + Tailscale</b></td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Any phone</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Any terminal agent</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes (tmux)</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">No</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Yes</td><td style="padding:8px;border-bottom:1px solid var(--line);vertical-align:top">Free, do it yourself</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="aside" style="text-align:center">From each product's own docs and pages, checked October to December 2026 (Remote Control and Codex rechecked 20 November, AgentsRoom 7 December). "Not stated" means we found no statement either way. Spotted something out of date? <a href="https://github.com/eamon831/farcall-releases/issues/new/choose">Tell us</a>.</p>
+  </section>
+
+  <section class="features-section" id="pick">
+    <div class="section-head">
+      <span class="section-kicker">Which one</span>
+      <h2 class="section-title">When to pick which</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>You have an iPhone</h3><p>Farcall is Android only for now. Anthropic's Remote Control, Happy or Paseo work on an iPhone.</p></div>
+      <div class="card"><h3>Claude only, on a Claude plan</h3><p>Remote Control comes with Pro, Max, Team and Enterprise, from Anthropic itself. It's the simplest choice if that's all you run.</p></div>
+      <div class="card"><h3>You want open source</h3><p>Happy (MIT) and Paseo (Apache-2.0) are open source. Farcall's source isn't public; every build is published with its SHA-256.</p></div>
+      <div class="card"><h3>Claude Code on GLM, Kimi or OpenRouter</h3><p>Remote Control refuses any API but Anthropic's. Farcall runs Claude Code on those providers with your own key and drives it from the phone.</p></div>
+      <div class="card"><h3>You start chats in VS Code or a JetBrains IDE</h3><p>Farcall moves the Claude Code or Codex chat you're in to your phone and back, from the IDE. Of the apps above, only Farcall says it does this.</p></div>
+      <div class="card"><h3>Nothing left open on the computer</h3><p>Farcall runs as a background service, so no terminal or app window has to stay open. Paseo's daemon and tmux over SSH do this too.</p></div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="questions">
+    <div class="section-head">
+      <span class="section-kicker">FAQ</span>
+      <h2 class="section-title">Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>What is Anthropic's Remote Control?</summary><p>A Claude Code feature (claude remote-control, or /rc) that lets you continue a Claude Code session from the Claude app on iPhone, Android or the web. It comes with Claude's Pro, Max, Team and Enterprise plans and works only with Anthropic's own API.</p></details>
+      <details><summary>Can I use Remote Control with GLM, Kimi or OpenRouter?</summary><p>No. Anthropic's docs say Remote Control is not available when ANTHROPIC_BASE_URL points at a host other than api.anthropic.com, or with API keys. Farcall supports those providers.</p></details>
+      <details><summary>Which alternatives work on an iPhone?</summary><p>From the table: Anthropic Remote Control, Codex remote connections (in the ChatGPT app), Happy, Paseo and AgentsRoom. Farcall's phone app is Android only for now.</p></details>
+      <details><summary>Which ones are open source?</summary><p>Happy (MIT) and Paseo (Apache-2.0). SSH with tmux is built from open-source tools. Farcall is not open source.</p></details>
+      <details><summary>Is Farcall free?</summary><p>Yes, during early access. You pay your own AI provider.</p></details>
+    </div>
+    <p class="aside">Related: <a href="/claude-code-from-phone/">Claude Code from your phone</a> · <a href="/codex-from-phone/">Codex from your phone</a> · <a href="/claude-code-glm-kimi/">Claude Code on GLM or Kimi</a></p>
+  </section>
+
+  <footer>
+    <span class="footer-note">Made by MD Saiful Hossain (<a href="https://github.com/eamon831">@eamon831</a>). The source isn't public yet; every build is published with its SHA-256. <a href="/">Farcall home</a></span>
+    <div class="footer-links">
+      <a href="https://github.com/eamon831/farcall-releases">GitHub</a>
+      <a href="https://github.com/eamon831/farcall-releases/issues/new/choose">Feedback</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <p class="footer-legal">Farcall is an independent app, not affiliated with or endorsed by Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; Codex is a trademark of OpenAI.</p>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      });
+    });
+  });
+</script>
+<!-- Cloudflare Web Analytics (counts visits; no cookies, no personal data). The token is public by design. -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "83fa978853154d9fa263d07489d4963b"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move your VS Code or JetBrains AI chat to your phone, and back · Farcall</title>
+<meta name="description" content="Mid-chat with Claude Code or Codex in VS Code or a JetBrains IDE? Send the chat to your Android phone, keep going there, and take it back at your desk. Free during early access.">
+<link rel="canonical" href="https://farcall.app/move-chat-to-phone/">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#1C1917">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Farcall">
+<meta property="og:title" content="Move your IDE AI chat to your phone, and back">
+<meta property="og:description" content="Send the Claude Code or Codex chat you are in from VS Code or a JetBrains IDE to your Android phone, then take it back.">
+<meta property="og:url" content="https://farcall.app/move-chat-to-phone/">
+<meta property="og:image" content="https://farcall.app/images/social-card.png?v=2026-10-30b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Move your IDE AI chat to your phone, and back">
+<meta name="twitter:description" content="Send the Claude Code or Codex chat you are in from VS Code or a JetBrains IDE to your Android phone, then take it back.">
+<meta name="twitter:image" content="https://farcall.app/images/social-card.png?v=2026-10-30b">
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with Anthropic's Claude Code extension for VS Code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for the chat you're in. Anthropic's extension keeps its own copy of Claude Code, which Farcall can't use, so the Farcall sidebar installs the command-line Claude Code beside it. Take back reopens the chat in Claude Code's tab."}}, {"@type": "Question", "name": "Which agents can I move?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code and Codex chats, from their terminal, Anthropic's VS Code extension or the Codex app. OpenCode runs from the phone, but moving a chat you started in OpenCode isn't supported yet."}}, {"@type": "Question", "name": "Do I need the Farcall computer app as well?", "acceptedAnswer": {"@type": "Answer", "text": "Not on a Mac: the extension and the plugin carry Farcall with them. On Windows they use Farcall from the Microsoft Store, which the sidebar installs with winget. On Linux, VS Code carries it too; the JetBrains plugin installs Farcall for Linux."}}, {"@type": "Question", "name": "Is my code sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your phone reaches your computer over a private network, encrypted end to end between your phone and your computer. Farcall's server only signs your devices in. Your AI provider receives the conversation from your computer, as it would without Farcall."}}, {"@type": "Question", "name": "Is there an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet: the phone app is Android only for now."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Farcall is free during early access. You pay your own AI provider."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-wrap">
+      <a class="brand" href="/" style="text-decoration:none">Far<span>call</span></a>
+      <span class="status-pill">Your code stays on your machines · Encrypted end to end</span>
+    </div>
+    <nav class="header-nav" aria-label="Page sections">
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits</a>
+      <a href="#questions">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">VS Code · JetBrains IDEs · Android</div>
+    <h1>Move the AI chat you're in to your phone, and back.</h1>
+    <p class="lead">You're mid-chat with Claude Code or Codex in VS Code or a JetBrains IDE, and you have to step away. Send that chat to your Android phone and keep going there: same conversation, same project. Back at the desk, take it back.</p>
+    <div class="buttons">
+      <a class="btn primary" href="https://marketplace.visualstudio.com/items?itemName=farcall.farcall">Get the VS Code extension</a>
+      <a class="btn" href="https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone">Get the JetBrains plugin</a>
+    </div>
+    <p class="aside">VS Code: Mac (Apple silicon), Windows, Linux (x64) · JetBrains: Mac (Apple silicon), Windows · Android on the phone · iPhone not yet</p>
+  </section>
+
+  <section class="features-section" id="how">
+    <div class="section-head">
+      <span class="section-kicker">How it works</span>
+      <h2 class="section-title">One click each way</h2>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Set up once, in the IDE</h3>
+        <p>Open the Farcall sidebar (VS Code) or tool window (JetBrains). Sign in with Google, install the Android app with the same account, and scan the pairing code the IDE shows. About five minutes.</p>
+      </div>
+      <div class="card">
+        <h3>Send this chat to phone</h3>
+        <p>Close the chat where it's open, then click Move it. It opens on your phone with everything so far, and a Farcall terminal at the desk follows it live, so you can type there too.</p>
+      </div>
+      <div class="card">
+        <h3>Take back</h3>
+        <p>Back at the desk, click Take back. A Claude Code chat reopens in Claude Code (its tab or a terminal), a Codex chat with codex resume. Approvals you answered on the phone are already done.</p>
+      </div>
+      <div class="card">
+        <h3>Chats from the phone show up too</h3>
+        <p>Start a chat on the phone while you're out. When you come back, the IDE shows it with Watch and Continue here. A chat on an API key such as GLM is Watch only, so it keeps its AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section" id="limits">
+    <div class="section-head">
+      <span class="section-kicker">Limits</span>
+      <h2 class="section-title">What to know first</h2>
+    </div>
+    <p class="lead" style="max-width:760px;margin:0 auto 22px;text-align:center">Out of the box, Farcall runs while the IDE is open and the computer stays awake: quitting the IDE stops a chat that is on your phone. Keep running starts it at login instead. Moving a chat you started in OpenCode isn't there yet. The phone app is Android only for now.</p>
+  </section>
+
+  <section class="faq-section" id="questions">
+    <div class="section-head">
+      <span class="section-kicker">FAQ</span>
+      <h2 class="section-title">Questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Does it work with Anthropic's Claude Code extension for VS Code?</summary><p>Yes, for the chat you're in. Anthropic's extension keeps its own copy of Claude Code, which Farcall can't use, so the Farcall sidebar installs the command-line Claude Code beside it. Take back reopens the chat in Claude Code's tab.</p></details>
+      <details><summary>Which agents can I move?</summary><p>Claude Code and Codex chats, from their terminal, Anthropic's VS Code extension or the Codex app. OpenCode runs from the phone, but moving a chat you started in OpenCode isn't supported yet.</p></details>
+      <details><summary>Do I need the Farcall computer app as well?</summary><p>Not on a Mac: the extension and the plugin carry Farcall with them. On Windows they use Farcall from the Microsoft Store, which the sidebar installs with winget. On Linux, VS Code carries it too; the JetBrains plugin installs Farcall for Linux.</p></details>
+      <details><summary>Is my code sent to a server?</summary><p>No. Your phone reaches your computer over a private network, encrypted end to end between your phone and your computer. Farcall's server only signs your devices in. Your AI provider receives the conversation from your computer, as it would without Farcall.</p></details>
+      <details><summary>Is there an iPhone app?</summary><p>Not yet: the phone app is Android only for now.</p></details>
+      <details><summary>What does it cost?</summary><p>Farcall is free during early access. You pay your own AI provider.</p></details>
+    </div>
+    <p class="aside">Related: <a href="/claude-code-from-phone/">Claude Code from your phone</a> · <a href="/codex-from-phone/">Codex from your phone</a> · <a href="/claude-code-glm-kimi/">Claude Code on GLM or Kimi</a></p>
+  </section>
+
+  <footer>
+    <span class="footer-note">Made by MD Saiful Hossain (<a href="https://github.com/eamon831">@eamon831</a>). The source isn't public yet; every build is published with its SHA-256. <a href="/">Farcall home</a></span>
+    <div class="footer-links">
+      <a href="https://github.com/eamon831/farcall-releases">GitHub</a>
+      <a href="https://github.com/eamon831/farcall-releases/issues/new/choose">Feedback</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+    <p class="footer-legal">Farcall is an independent app, not affiliated with or endorsed by Anthropic or OpenAI. Claude and Claude Code are trademarks of Anthropic; Codex is a trademark of OpenAI.</p>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const code = btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1800);
+      });
+    });
+  });
+</script>
+<!-- Cloudflare Web Analytics (counts visits; no cookies, no personal data). The token is public by design. -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "83fa978853154d9fa263d07489d4963b"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

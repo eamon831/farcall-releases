@@ -1,0 +1,22 @@
+# Farcall
+
+> Farcall is a phone remote for AI coding agents. A program on your own computer (Mac with Apple silicon, Windows, Linux x64) runs Claude Code, Codex or OpenCode sessions in your project folders; the Android app chats with them, approves their commands and file edits, and notifies you when they finish or ask something. The VS Code extension and the JetBrains plugin move the Claude Code or Codex chat you are in to your phone and back. Free during early access; you pay your own AI provider. Android only (no iPhone yet).
+
+Models: Claude Code on your Claude login, or on Z.ai's GLM, Moonshot's Kimi, or Gemini through OpenRouter (preview); Codex on your OpenAI login. Phone and computer connect over a private network, encrypted end to end between them (WireGuard via a built-in Tailscale client, plus a TLS link pinned when you pair); Farcall's server only signs devices in. The source code is not public; builds are published with their SHA-256.
+
+## Pages
+
+- [Home](https://farcall.app/): what it is, how it works, setup, FAQ
+- [Move your IDE chat to your phone](https://farcall.app/move-chat-to-phone/): VS Code extension and JetBrains plugin
+- [Claude Code from your phone](https://farcall.app/claude-code-from-phone/)
+- [Codex from your phone](https://farcall.app/codex-from-phone/)
+- [Claude Code on GLM or Kimi from your phone](https://farcall.app/claude-code-glm-kimi/)
+- [Remote Control alternatives, compared](https://farcall.app/remote-control-alternatives/): Anthropic Remote Control, Codex remote, Happy, Paseo, AgentsRoom, SSH
+- [Privacy](https://farcall.app/privacy/) · [Terms](https://farcall.app/terms/)
+
+## Get it
+
+- Computer: https://github.com/eamon831/farcall-releases/releases/latest (also the Microsoft Store on Windows)
+- Android: https://play.google.com/store/apps/details?id=com.farcall.app
+- VS Code: https://marketplace.visualstudio.com/items?itemName=farcall.farcall
+- JetBrains: https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone
