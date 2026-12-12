@@ -16,6 +16,7 @@ Your code stays on your computer and never passes through Farcall's server. When
 - **It tells you when it needs you.** A notification when the agent finishes, with the end of its reply, or when it has a question you can answer with a tap. Want it to ask before commands and edits? It does by default: Allow or Deny, from anywhere.
 - **Your code stays on your machines.** Sign in with Google on both, then pair your phone once by scanning a code your computer shows. Your phone reaches your computer over a private, encrypted network built into Farcall (it runs on [Tailscale](https://tailscale.com)'s open-source client), with no Tailscale app. Farcall's server only signs your devices in.
 - **Mac, Windows and Linux** on the computer, **Android** on the phone. iPhone: not yet.
+- **From your IDE too.** Mid-chat in VS Code or a JetBrains IDE, send the Claude Code or Codex chat you're in to your phone, and take it back at the desk: the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=farcall.farcall) (Mac, Windows, Linux) and the [JetBrains plugin](https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone) (Mac, Windows).
 
 ## When you'd reach for it
 
