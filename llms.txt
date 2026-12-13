@@ -21,3 +21,4 @@ Models: Claude Code on your Claude login, or on Z.ai's GLM, Moonshot's Kimi, or 
 - Android: https://play.google.com/store/apps/details?id=com.farcall.app
 - VS Code: https://marketplace.visualstudio.com/items?itemName=farcall.farcall
 - JetBrains: https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone
+- Demo video (YouTube): https://youtu.be/_5HRUV8eB0w · channel https://www.youtube.com/@farcallapp
