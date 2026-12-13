@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Control the Codex CLI from your phone (Android) · Farcall</title>
-<meta name="description" content="Control the Codex CLI on your own computer from your Android phone, with no desktop app to keep open: start a session, watch replies stream, allow or deny every command and file change.">
+<title>Connect the Codex CLI to your phone (Android) · Farcall</title>
+<meta name="description" content="Connect the Codex CLI on your own computer to your Android phone in a few minutes: start Codex sessions in your projects, follow the replies, approve what it asks, with no desktop app to keep open.">
 <link rel="canonical" href="https://farcall.app/codex-from-phone/">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://farcall.app/images/social-card.png?v=2026-10-30b">
 <link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Codex from my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Codex runs on your own computer, signed in to your ChatGPT account, and Farcall gives you an Android app to drive it: start a session in a project, read replies as they stream, and allow or deny each command and file change."}}, {"@type": "Question", "name": "How is this different from OpenAI's Codex mobile?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI's remote connections reach the ChatGPT or Codex app on a Mac or Windows computer and go offline when that app closes. Farcall runs as a background service on Mac, Windows or Linux, so nothing has to stay open, and it puts Codex and Claude Code side by side in one app."}}, {"@type": "Question", "name": "Do I need an OpenAI API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Codex uses its own ChatGPT sign-in, and Farcall's setup offers that sign-in for you. Install the Codex CLI on the computer first; Farcall finds it."}}, {"@type": "Question", "name": "Can Codex and Claude Code work in the same chat?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put two or three agents in one chat, for example Codex and Claude Code: they answer side by side and can discuss each other's answers."}}, {"@type": "Question", "name": "Is my code sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your phone reaches your computer over a private, encrypted network built into Farcall. Farcall's server only signs your devices in and helps them find each other; your code and chats stay on your machines and your AI provider."}}, {"@type": "Question", "name": "Is there an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet: the phone app is Android only for now."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I connect the Codex CLI to my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Install Farcall on your computer, sign in to ChatGPT in its setup, install the Android app with the same Google account, scan the pairing code the computer shows, then start a Codex session from the phone in any project folder."}}, {"@type": "Question", "name": "Where is the pairing code?", "acceptedAnswer": {"@type": "Answer", "text": "In the Farcall window on your computer: setup shows it as a QR code, and you scan it once in the phone app (Scan code). It is Farcall's own code; OpenAI's Codex mobile uses a QR from the ChatGPT desktop app instead."}}, {"@type": "Question", "name": "Can I use Codex from my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Codex runs on your own computer, signed in to your ChatGPT account, and Farcall gives you an Android app to drive it: start a session in a project, read replies as they stream, and allow or deny each command and file change."}}, {"@type": "Question", "name": "How is this different from OpenAI's Codex mobile?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI's remote connections reach the ChatGPT or Codex app on a Mac or Windows computer and go offline when that app closes. Farcall runs as a background service on Mac, Windows or Linux, so nothing has to stay open, and it puts Codex and Claude Code side by side in one app."}}, {"@type": "Question", "name": "Do I need an OpenAI API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Codex uses its own ChatGPT sign-in, and Farcall's setup offers that sign-in for you. Install the Codex CLI on the computer first; Farcall finds it."}}, {"@type": "Question", "name": "Can Codex and Claude Code work in the same chat?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Put two or three agents in one chat, for example Codex and Claude Code: they answer side by side and can discuss each other's answers."}}, {"@type": "Question", "name": "Is my code sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your phone reaches your computer over a private, encrypted network built into Farcall. Farcall's server only signs your devices in and helps them find each other; your code and chats stay on your machines and your AI provider."}}, {"@type": "Question", "name": "Is there an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet: the phone app is Android only for now."}}]}
 </script>
 </head>
 <body>
@@ -60,6 +60,22 @@
 
     <p class="aside">Mac, Windows and Linux on the computer · Android on the phone · iPhone not yet</p>
   </section>
+
+  <section class="features-section" id="connect">
+    <div class="section-head">
+      <span class="section-kicker">Step by step</span>
+      <h2 class="section-title">Connect the Codex CLI to your phone</h2>
+    </div>
+    <ol class="steps" style="max-width:760px;margin:0 auto">
+      <li><span class="step-title">Install Farcall on your computer.</span> From farcall.app (Mac with Apple silicon, Windows or Linux), or the Microsoft Store on Windows. It runs as a background service.</li>
+      <li><span class="step-title">Have the Codex CLI and sign in to ChatGPT.</span> Install OpenAI's Codex CLI if you haven't yet (for example npm install -g @openai/codex). Then in the Farcall window's setup, under Pick your AI, choose ChatGPT and sign in: Codex runs on your own ChatGPT login, no OpenAI API key needed.</li>
+      <li><span class="step-title">Install the Android app.</span> Get Farcall from Google Play and sign in with the same Google account as on the computer.</li>
+      <li><span class="step-title">Scan the pairing code once.</span> The Farcall window shows a pairing code (a QR). Open the phone app and tap Scan code. This pins your phone to that computer, so only phones you've paired can reach it.</li>
+      <li><span class="step-title">Start a Codex session.</span> On the phone, tap New session, pick a project folder and ChatGPT · Codex, and send your first message. Replies stream to the phone, and when Codex asks before a command or an edit, you answer Allow or Deny.</li>
+    </ol>
+    <p class="aside" style="text-align:center">The pairing code is Farcall's own. OpenAI's Codex mobile pairs differently: its QR comes from the ChatGPT desktop app on a Mac or Windows machine.</p>
+  </section>
+
 
   <section class="features-section" id="how">
     <div class="section-head">
@@ -130,6 +146,9 @@
       <h3>Questions</h3>
     </div>
     <div class="faq">
+      <details><summary>How do I connect the Codex CLI to my phone?</summary><p>Install Farcall on your computer, sign in to ChatGPT in its setup, install the Android app with the same Google account, scan the pairing code the computer shows, then start a Codex session from the phone in any project folder.</p></details>
+      <details><summary>Where is the pairing code?</summary><p>In the Farcall window on your computer: setup shows it as a QR code, and you scan it once in the phone app (Scan code). It is Farcall's own code; OpenAI's Codex mobile uses a QR from the ChatGPT desktop app instead.</p></details>
+
       <details><summary>Can I use Codex from my phone?</summary><p>Yes. Codex runs on your own computer, signed in to your ChatGPT account, and Farcall gives you an Android app to drive it: start a session in a project, read replies as they stream, and allow or deny each command and file change.</p></details>
       <details><summary>How is this different from OpenAI's Codex mobile?</summary><p>OpenAI's remote connections reach the ChatGPT or Codex app on a Mac or Windows computer and go offline when that app closes. Farcall runs as a background service on Mac, Windows or Linux, so nothing has to stay open, and it puts Codex and Claude Code side by side in one app.</p></details>
       <details><summary>Do I need an OpenAI API key?</summary><p>No. Codex uses its own ChatGPT sign-in, and Farcall's setup offers that sign-in for you. Install the Codex CLI on the computer first; Farcall finds it.</p></details>
