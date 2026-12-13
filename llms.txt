@@ -7,6 +7,7 @@ Models: Claude Code on your Claude login, or on Z.ai's GLM, Moonshot's Kimi, or 
 ## Pages
 
 - [Home](https://farcall.app/): what it is, how it works, setup, FAQ
+- [One app for all your AI coding agents](https://farcall.app/one-app-for-all-coding-agents/): Claude Code, Codex, OpenCode and the accounts behind them
 - [Move your IDE chat to your phone](https://farcall.app/move-chat-to-phone/): VS Code extension and JetBrains plugin
 - [Claude Code from your phone](https://farcall.app/claude-code-from-phone/)
 - [Codex from your phone](https://farcall.app/codex-from-phone/)
