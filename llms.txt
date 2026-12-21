@@ -23,6 +23,9 @@ Models: Claude Code on your Claude login, or on Z.ai's GLM, Moonshot's Kimi, or 
 - [Claude Code from your phone](https://farcall.app/claude-code-from-phone/)
 - [Codex from your phone](https://farcall.app/codex-from-phone/)
 - [Claude Code on GLM or Kimi from your phone](https://farcall.app/claude-code-glm-kimi/)
+- [OpenCode from your phone](https://farcall.app/opencode-from-phone/)
+- [Approve your agent's commands from your phone](https://farcall.app/approve-from-phone/): Allow/Deny and done notifications for Claude Code, Codex and OpenCode
+- [Vibe coding from your phone](https://farcall.app/vibe-coding-from-phone/): how Farcall itself is built from a phone
 - [Remote Control alternatives, compared](https://farcall.app/remote-control-alternatives/): Anthropic Remote Control, Codex remote, Happy, Paseo, AgentsRoom, SSH
 - [Privacy](https://farcall.app/privacy/) · [Terms](https://farcall.app/terms/)
 
