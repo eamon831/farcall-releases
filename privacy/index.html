@@ -42,7 +42,7 @@
 
 <main>
   <section class="hero">
-    <div class="eyebrow">Privacy · updated 10 December 2026</div>
+    <div class="eyebrow">Privacy · updated 27 December 2026</div>
     <h1>Your work stays on your own devices. Our server only knows who signed in.</h1>
     <p class="lead">Farcall is a phone app and a program on your own computer. You sign in with Google on both, and they connect over a private, encrypted network. Chats, approvals, files and video go straight between your devices, and nobody at Farcall can read them.</p>
   </section>
@@ -69,7 +69,7 @@
       <li><strong>Downloads:</strong> files you save from your computer go to Download/Farcall on the phone and stay there until you delete them.</li>
       <li><strong>Settings:</strong> theme, the last computer used, playback position of videos.</li>
     </ul>
-    <p>The app does not read your contacts, location or photos. Attachments you send are the ones you pick.</p>
+    <p>The app does not read your contacts or location. If you allow it to see your photos, it looks for a photo you just took and offers it above the message box; it is attached only when you tap it. All other attachments are the ones you pick.</p>
   </section>
 
   <section id="computer">
@@ -77,7 +77,7 @@
     <ul>
       <li><strong>Secrets</strong> (the program's own access token and any API keys you add) live in the system's secret store: the Mac keychain, Windows Credential Manager or the Linux keyring. They are never written to a log, a database or a message to the phone.</li>
       <li><strong>Your sign-in:</strong> your account id, your Google email and this computer's device token, in a file in the program's data folder that only your user can read. Signing out deletes it.</li>
-      <li><strong>The session list:</strong> which sessions exist, their folder, state and title, in a small local database.</li>
+      <li><strong>The session list:</strong> which sessions exist, their folder, state and title, and the start of what was said last (up to 200 characters), in a small local database.</li>
       <li><strong>Conversations</strong> are written by Claude Code or Codex themselves, in their own folders, as they always are. Farcall reads them to show history; it does not copy them.</li>
       <li><strong>Uploads</strong> you send from the phone, in a folder under the program's data directory.</li>
       <li><strong>A log</strong> of what the program did (connections, sessions, errors), without secrets or message text.</li>
@@ -95,8 +95,8 @@
 
   <section id="contact">
     <h2>Signing out, deleting your account, and contact</h2>
-    <p><strong>Sign out</strong> in the phone app (Settings › Sign out) or in the program's window. That device leaves your account and its sign-in is deleted from it.</p>
-    <p><strong>Delete your account</strong> in the phone app: Settings › Delete account. It removes your account, every device on it, your private network and your Firebase sign-in record, all at once. No phone? See <a href="https://auth.farcall.app/delete-account">auth.farcall.app/delete-account</a>, or email <a href="mailto:hello@farcall.app?subject=Delete%20my%20Farcall%20account">hello@farcall.app</a> from the address you signed in with. Server backups keep a copy for up to 14 days.</p>
+    <p><strong>Sign out</strong> in the phone app (go to Settings, tap Account if you see it, then Sign out) or in the program's window. That device leaves your account and its sign-in is deleted from it.</p>
+    <p><strong>Delete your account</strong> in the phone app: go to Settings, tap Account if you see it, then Delete account. It removes your account, every device on it, your private network and your Firebase sign-in record, all at once. No phone? See <a href="https://auth.farcall.app/delete-account">auth.farcall.app/delete-account</a>, or email <a href="mailto:hello@farcall.app?subject=Delete%20my%20Farcall%20account">hello@farcall.app</a> from the address you signed in with. Server backups keep a copy for up to 14 days.</p>
     <p>Everything else Farcall kept is on your own devices. Uninstall the app and the program, and remove the secrets from your secret store if you want them gone too.</p>
     <p>Questions: <a href="mailto:hello@farcall.app">hello@farcall.app</a>.</p>
   </section>
