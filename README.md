@@ -30,7 +30,7 @@ When it's done, or stuck on a question, your phone tells you, and you send the
 next step from wherever you are.
 
 **A bug you found on your phone, fixed from your phone.** Screenshot the
-problem, send it to the agent working on that app, check what it changed, then
+problem, circle it, send it to the agent working on that app, check what it changed, then
 install the build it makes. Farcall is built this way; [see how](https://farcall.app/#workflow).
 
 **"Why is this broken?" from anywhere.** The agent reads the logs and the code
@@ -142,7 +142,7 @@ That's it. On the phone, tap **New chat**, pick a project folder, and chat.
 
 ## Keep the computer awake
 
-Farcall runs on your computer, so it only works while that computer is awake. A sleeping computer shows as offline on the phone, and a reply the agent was writing stops until it wakes. Farcall can't wake it from the phone.
+Farcall runs on your computer, so it only works while that computer is awake. A sleeping computer shows as offline on the phone, and a reply the agent was writing stops until it wakes. Farcall can't wake it from the phone. What you write meanwhile waits on the phone and goes out by itself when the computer is back (with Background connection off, when you next open Farcall).
 
 Turn off automatic sleep while it's plugged in:
 
