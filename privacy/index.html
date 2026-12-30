@@ -42,7 +42,7 @@
 
 <main>
   <section class="hero">
-    <div class="eyebrow">Privacy · updated 27 December 2026</div>
+    <div class="eyebrow">Privacy · updated 30 December 2026</div>
     <h1>Your work stays on your own devices. Our server only knows who signed in.</h1>
     <p class="lead">Farcall is a phone app and a program on your own computer. You sign in with Google on both, and they connect over a private, encrypted network. Chats, approvals, files and video go straight between your devices, and nobody at Farcall can read them.</p>
   </section>
@@ -64,8 +64,8 @@
     <h2>What the phone app stores</h2>
     <ul>
       <li><strong>Your sign-in:</strong> your Google email and this phone's device token, in Android's encrypted storage. Signing out deletes them.</li>
-      <li><strong>Saved chats:</strong> a copy of recent conversations and the session list, so a chat opens at once and works offline. Kept in the app's private folder; cleared when you uninstall.</li>
-      <li><strong>Queued messages and drafts:</strong> what you typed while offline, until it is sent.</li>
+      <li><strong>Saved chats:</strong> a copy of recent conversations and the session list, so a chat opens at once and works offline. Kept in the app's private folder. Uninstalling the app deletes it from the phone. If you have Android's backup on, a copy can also be in the backup in your own Google account.</li>
+      <li><strong>Queued messages and drafts:</strong> what you typed while offline, until it is sent or you take it back. Signing out doesn't delete them.</li>
       <li><strong>Downloads:</strong> files you save from your computer go to Download/Farcall on the phone and stay there until you delete them.</li>
       <li><strong>Settings:</strong> theme, the last computer used, playback position of videos.</li>
     </ul>
@@ -79,8 +79,11 @@
       <li><strong>Your sign-in:</strong> your account id, your Google email and this computer's device token, in a file in the program's data folder that only your user can read. Signing out deletes it.</li>
       <li><strong>The session list:</strong> which sessions exist, their folder, state and title, and the start of what was said last (up to 200 characters), in a small local database.</li>
       <li><strong>Hand-overs,</strong> only if you use departments and turn hand-overs on: each line one department wrote to another, and your answers to them, in the same local database. They stay there after they are delivered.</li>
-      <li><strong>Conversations</strong> are written by Claude Code or Codex themselves, in their own folders, as they always are. Farcall reads them to show history; it does not copy them.</li>
+      <li><strong>Accounts and commands of departments,</strong> only if you use departments: which of your AI accounts each one works with (the account's name, never its sign-in), and a copy of the project's own commands, deleted when no chat has used it for a month.</li>
+      <li><strong>Conversations</strong> are written by Claude Code or Codex themselves, in their own folders, as they always are. Farcall reads them to show history. Its window keeps a copy of the last 20 chats it showed, and of the session list, in its own folder, so they open at once.</li>
+      <li><strong>What you typed in Farcall's window</strong> and haven't sent, and the window's settings. On a Mac and on Linux they are in a file that only your user can read.</li>
       <li><strong>Uploads</strong> you send from the phone, in a folder under the program's data directory.</li>
+      <li><strong>Files and texts sent to your phone,</strong> by you or by an agent you asked: a copy of each, in the same place, until you delete it under Transfers. The list shows the newest 200; copies of older files stay in that folder until you delete them there.</li>
       <li><strong>A log</strong> of what the program did (connections, sessions, errors), without secrets or message text.</li>
     </ul>
   </section>
@@ -98,7 +101,7 @@
     <h2>Signing out, deleting your account, and contact</h2>
     <p><strong>Sign out</strong> in the phone app (go to Settings, tap Account if you see it, then Sign out) or in the program's window. That device leaves your account and its sign-in is deleted from it.</p>
     <p><strong>Delete your account</strong> in the phone app: go to Settings, tap Account if you see it, then Delete account. It removes your account, every device on it, your private network and your Firebase sign-in record, all at once. No phone? See <a href="https://auth.farcall.app/delete-account">auth.farcall.app/delete-account</a>, or email <a href="mailto:hello@farcall.app?subject=Delete%20my%20Farcall%20account">hello@farcall.app</a> from the address you signed in with. Server backups keep a copy for up to 14 days.</p>
-    <p>Everything else Farcall kept is on your own devices. Uninstall the app and the program, and remove the secrets from your secret store if you want them gone too.</p>
+    <p>Everything else Farcall kept is on your own devices, and in your own Google account's backup if you have Android's backup on. Uninstall the app and the program, and remove the secrets from your secret store if you want them gone too.</p>
     <p>Questions: <a href="mailto:hello@farcall.app">hello@farcall.app</a>.</p>
   </section>
 
