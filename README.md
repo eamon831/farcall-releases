@@ -128,7 +128,7 @@ Installs into `~/.local/opt/farcall` and adds a menu entry.
 
 You can read each script before running it: [install.sh](https://farcall.app/install.sh), [install.ps1](https://farcall.app/install.ps1), [install-linux.sh](https://farcall.app/install-linux.sh).
 
-**2. Follow the setup in the Farcall window.** Each step is checked for you: **Connect** (sign in with Google), **Pick your AI** (sign in, or paste a key), **Projects folder**, **Connect your phone**. Farcall installs Claude Code and checks that approvals reach your phone by itself.
+**2. Follow the setup in the Farcall window.** Each step is checked for you: **Sign in with Google**, **Pick your AI** (sign in, or paste a key), **Projects folder**, on a Mac also **Allow access** (recommended), and **Connect your phone** (optional). Farcall installs Claude Code and checks that approvals reach your phone by itself.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/shot-desktop-setup-dark.png"><img src="images/shot-desktop-setup-light.png" alt="The setup window: Pick your AI, with Claude signed in and a GLM key stored" width="640"></picture></p>
 
@@ -136,9 +136,9 @@ You can read each script before running it: [install.sh](https://farcall.app/ins
 
 **4. Sign in on the phone.** Open Farcall on the phone and tap **Sign in with Google**, with the same account as the computer. The computer shows up by itself. Tap **Scan code** and point the phone at the code the computer shows: you pair each phone once, and only paired phones can reach the computer.
 
-To get a friend started, **Settings › Share app** on your phone sends them the app over WhatsApp, Bluetooth or anything else the share sheet offers. Farcall speaks English and Bengali: on the phone, **Settings › Language**; the computer's window follows your system language.
+To get a friend started, **Settings › Help and feedback › Share app** on your phone sends them the app over WhatsApp, Bluetooth or anything else the share sheet offers. Farcall speaks English and Bengali: on the phone, **Settings › Language**; the computer's window follows your system language.
 
-That's it. On the phone, tap **Start a new session**, pick a project folder, and chat.
+That's it. On the phone, tap **New chat**, pick a project folder, and chat.
 
 ## Keep the computer awake
 
@@ -163,7 +163,7 @@ So that approvals and replies reach you while Farcall is closed, the phone keeps
 - **Your devices only.** The computer is reachable only through its private network, and only from phones you paired with it by scanning its one-time code: it accepts only those phones' pinned certificates, so a token alone (even one forged by a compromised sign-in server) gets nothing. Remove a phone under **Settings › Paired phones** on the computer.
 - **You approve each command.** By default the agent asks before it runs a command or edits a file, and the request comes to your phone. You can choose looser modes per session.
 - **Who makes it.** Made by MD Saiful Hossain ([@eamon831](https://github.com/eamon831)), who built Farcall to run his own Claude Code sessions from his phone. The source isn't public yet. Every build here is published with its SHA-256, and each installer checks it before installing, for your account only.
-- **Crash reports** are on by default and can be turned off any time (phone: Settings › Privacy; computer: **Settings › Check setup** in the Farcall window). They contain only the error and where in Farcall it happened, with folder names, network addresses and keys removed: never your chats or files. They go to [Sentry](https://sentry.io).
+- **Crash reports** are on by default and can be turned off any time (phone: **Settings**; computer: **Check setup** in the Farcall window's Settings, on Mac and Linux under **Help and feedback**). They contain only the error and where in Farcall it happened, with folder names, network addresses and keys removed: never your chats or files. They go to [Sentry](https://sentry.io).
 
 ## Updating and uninstalling
 
@@ -173,7 +173,7 @@ To remove it from a computer, use **Uninstall…** in the Farcall window. It sto
 
 ## When something doesn't work
 
-- **The phone can't reach the computer:** check that the computer is awake (see [Keep the computer awake](#keep-the-computer-awake)), that its Farcall setup shows Connect ✓, and that the phone is signed in with the **same** Google account (phone: Settings › Google account).
+- **The phone can't reach the computer:** check that the computer is awake (see [Keep the computer awake](#keep-the-computer-awake)), that its Farcall setup shows **Sign in with Google** ✓, and that the phone is signed in with the **same** Google account (phone: Settings › Account).
 - **The first connection after an update takes a few seconds:** the built-in Tailscale is starting up. It settles by itself.
 - **macOS won't open the app:** see the Mac section above (Open Anyway), or install from Terminal.
 
