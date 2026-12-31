@@ -13,7 +13,7 @@ Your code stays on your computer and never passes through Farcall's server. When
 </p>
 
 - **Your agent, your model.** Claude Code on your Claude login, or on Z.ai's GLM or Moonshot's Kimi; Gemini through OpenRouter (preview). Codex on your OpenAI login. Pick per session.
-- **It tells you when it needs you.** A notification when the agent finishes, with the end of its reply, or when it has a question you can answer with a tap. Want it to ask before commands and edits? It does by default: Allow or Deny, from anywhere.
+- **It tells you when it needs you.** A notification when the agent finishes, with the end of its reply, or when it has a question you can answer with a tap. Want it to ask before commands and edits? It does by default: Allow or Deny, from anywhere. Only open projects you trust.
 - **Your code stays on your machines.** Sign in with Google on both, then pair your phone once by scanning a code your computer shows. Your phone reaches your computer over a private, encrypted network built into Farcall (it runs on [Tailscale](https://tailscale.com)'s open-source client), with no Tailscale app. Farcall's server only signs your devices in.
 - **Mac, Windows and Linux** on the computer, **Android** on the phone. iPhone: not yet.
 - **From your IDE too.** Mid-chat in VS Code or a JetBrains IDE, send the Claude Code or Codex chat you're in to your phone, and take it back at the desk: the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=farcall.farcall) (Mac, Windows, Linux) and the [JetBrains plugin](https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone) (Mac, Windows, Linux).
@@ -69,7 +69,7 @@ Remote apps for coding agents usually tie you to one agent, one account, or a co
 - **Works with any of your providers**, not one account: Claude, GLM, Kimi, Gemini (OpenRouter) and Codex, side by side. Anthropic's Remote Control accepts only Anthropic's own API, so Claude Code on GLM, Kimi or OpenRouter works here and not there.
 - **Nothing to keep open on your computer.** Farcall runs as a background service, so sessions keep going when the phone disconnects or the computer restarts.
 - **Keeps your work off its server.** Farcall's server only signs your devices in. Phone and computer connect over a private network, encrypted end to end by WireGuard (Tailscale's network, built into Farcall) and again by a TLS link pinned to both devices when you pair them. When they can't reach each other directly, Tailscale's relays pass the encrypted traffic on without being able to read it.
-- **Asks before commands if you want it to**, with the request on your phone, not just a notification after the fact. It's the default; switch a session to Skip all when you don't.
+- **Asks before commands if you want it to**, with the request on your phone, not just a notification after the fact. It's the default; switch a session to Skip all when you don't. Only open projects you trust.
 - **Can put two or three agents in one chat** (a panel): they answer side by side and can discuss each other's answers.
 - **Updates your computer from your phone:** Settings › Update Farcall on that computer.
 
@@ -161,7 +161,7 @@ So that approvals and replies reach you while Farcall is closed, the phone keeps
 
 - **Your work stays on your devices.** The phone reaches the computer over a private network, encrypted end to end by WireGuard (Tailscale's, built into Farcall) and again by a TLS link pinned to both devices when you pair them, so only your paired phone gets in. Farcall's sign-in server keeps your Google email and your devices' names, and never sees your chats, code or files. Details on the [privacy page](https://farcall.app/privacy/); sign out or delete your account from the phone's Settings.
 - **Your devices only.** The computer is reachable only through its private network, and only from phones you paired with it by scanning its one-time code: it accepts only those phones' pinned certificates, so a token alone (even one forged by a compromised sign-in server) gets nothing. Remove a phone under **Settings › Paired phones** on the computer.
-- **You approve each command.** By default the agent asks before it runs a command or edits a file, and the request comes to your phone. You can choose looser modes per session.
+- **It asks before commands and edits.** By default the agent asks first, and the request comes to your phone. You can choose looser modes per session. **Only open projects you trust.** The questions guard against an agent's mistakes, not against a harmful project.
 - **Who makes it.** Made by MD Saiful Hossain ([@eamon831](https://github.com/eamon831)), who built Farcall to run his own Claude Code sessions from his phone. The source isn't public yet. Every build here is published with its SHA-256, and each installer checks it before installing, for your account only.
 - **Crash reports** are on by default and can be turned off any time (phone: **Settings**; computer: **Check setup** in the Farcall window's Settings, on Mac and Linux under **Help and feedback**). They contain only the error and where in Farcall it happened, with folder names, network addresses and keys removed: never your chats or files. They go to [Sentry](https://sentry.io).
 
