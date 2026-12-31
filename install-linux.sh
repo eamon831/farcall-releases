@@ -44,7 +44,39 @@
 set -euo pipefail
 BASE=${FARCALL_BASE:-https://github.com/eamon831/farcall-releases/releases/latest/download}
 say()  { printf '[farcall] %s\n' "$*"; }
-fail() { printf '[farcall] error: %s\n' "$*" >&2; exit 1; }
+fail() {
+  printf '[farcall] error: %s\n' "$*" >&2
+  [ -z "${FARCALL_ZIP_URL:-}" ] || back_to_window "$*" || true
+  exit 1
+}
+# The app's Update closes its window before this script runs, so nobody sees
+# what it prints: until 2026-12-30 a download that did not match left no window
+# and no word. The copy in place opens again, and the reason is shown as a
+# desktop notification and kept in update.log, where install.ps1 has it too.
+# The window may send that line as a crash report: no login name, no folder in
+# a `fail`.
+# Not twice in ten minutes: a window installs a required update by itself at
+# its start, so with one that keeps failing the two would start each other
+# without end (Security, 2026-12-30). Counted to this script's start, as a slow
+# download alone can take that long; and no window when the failure can't be
+# written down (a full disk), as the next one would not know of it.
+began=$(($(date +%s) - SECONDS))
+in_place=""
+back_to_window() {
+  local window=${FARCALL_DEST:-$HOME/.local/opt/farcall}/Farcall logs=${XDG_STATE_HOME:-$HOME/.local/state}/farcall
+  local why=${1%% (got *} last="" opens="" title="Farcall was not updated" then="Open Farcall from the menu to try again."
+  mkdir -p "$logs" && printf '%s [farcall] error: %s\n' "$(date +%FT%T)" "$1" >> "$logs/update.log" || true
+  last=$(cat "$logs/update-failed-at" 2>/dev/null) || true
+  case $last in ''|*[!0-9]*) last=0 ;; esac
+  if printf '%s\n' "$(date +%s)" > "$logs/update-failed-at" && [ $((began - 10#$last)) -ge 600 ] && [ -x "$window" ]; then opens=1; fi
+  [ "${FARCALL_NO_OPEN:-}" != 1 ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || return 0
+  [ -z "$opens" ] || then="The version you had opens again."
+  if [ -n "$in_place" ]; then title="Farcall was updated, but is not ready"; then=""; fi
+  if command -v notify-send >/dev/null; then
+    notify-send -a Farcall "$title" "$why.${then:+ $then}" || true
+  fi
+  [ -z "$opens" ] || nohup "$window" >/dev/null 2>&1 &
+}
 
 mode=""
 for a in "$@"; do
@@ -163,8 +195,10 @@ EOF
 fi
 if [ "$mode" = server ]; then
   command -v systemctl >/dev/null || fail "no systemd here: server mode needs it (WSL and most containers have none)"
-  systemctl --user show-environment >/dev/null 2>&1 ||
-    fail "no systemd user instance for $(id -un): log in over SSH as that user (not su), or: sudo loginctl enable-linger $(id -un)"
+  systemctl --user show-environment >/dev/null 2>&1 || {
+    say "no systemd user instance for $(id -un): log in over SSH as that user (not su), or: sudo loginctl enable-linger $(id -un)"
+    fail "no systemd user instance for this user"
+  }
 fi
 
 tmp=$(mktemp -d)
@@ -220,7 +254,8 @@ fi
 mkdir -p "$(dirname "$dest")"
 rm -rf "$dest.old"
 [ -d "$dest" ] && mv "$dest" "$dest.old"
-mv "$tmp/x/Farcall" "$dest" || { [ -d "$dest.old" ] && mv "$dest.old" "$dest"; fail "could not install into $dest"; }
+mv "$tmp/x/Farcall" "$dest" || { [ -d "$dest.old" ] && mv "$dest.old" "$dest"; say "the folder is $dest"; fail "could not put the new copy in place"; }
+in_place=1
 rm -rf "$dest.old"
 for name in ${running[@]+"${running[@]}"}; do # empty-safe under set -u (bash < 4.4)
   systemctl --user start "$name" && say "started $name again"
