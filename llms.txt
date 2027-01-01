@@ -31,7 +31,7 @@ Models: Claude Code on your Claude login, or on Z.ai's GLM, Moonshot's Kimi, or 
 
 ## Get it
 
-- Computer: https://github.com/eamon831/farcall-releases/releases/latest (also the Microsoft Store on Windows, an older version for now)
+- Computer: https://github.com/eamon831/farcall-releases/releases/latest (also the Microsoft Store on Windows)
 - Android: https://play.google.com/store/apps/details?id=com.farcall.app
 - VS Code: https://marketplace.visualstudio.com/items?itemName=farcall.farcall
 - JetBrains: https://plugins.jetbrains.com/plugin/37200-farcall-continue-on-phone
